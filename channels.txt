@@ -1,0 +1,2 @@
+# Un ID de canal de YouTube por línea (empiezan con UC...). Lo que va tras # es comentario.
+# Ejemplo: UCxxxxxxxxxxxxxxxxxxxxxx  # Nombre del canal

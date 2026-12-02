@@ -1,0 +1,3 @@
+# Opcional: solo se publican videos cuyo título contenga alguna de estas palabras.
+# Déjalo sin líneas activas para publicar todo lo que suban los canales.
+forever

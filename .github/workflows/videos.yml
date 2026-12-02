@@ -1,0 +1,23 @@
+name: Videos WoW a Discord
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 09:00 hora de Chile (aprox.)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 post_videos.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Guardar estado y mantener el repo activo
+        run: |
+          date -u > last_run.txt
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add posted.json last_run.txt
+          git commit -m "estado $(date -u +%F)" || true
+          git push
