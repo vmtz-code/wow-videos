@@ -1,2 +1,6 @@
-# Un ID de canal de YouTube por línea (empiezan con UC...). Lo que va tras # es comentario.
-# Ejemplo: UCxxxxxxxxxxxxxxxxxxxxxx  # Nombre del canal
+# Formato: ID_del_canal [sin-filtro] [sin-shorts]   (lo que va tras # es comentario)
+#   sin-filtro -> publica todo lo que suba el canal (ignora keywords.txt)
+#   sin-shorts -> descarta los Shorts de ese canal
+UCBuCoxBTfOl4BGxQckZQB3A sin-filtro  # WoW Forever | Guías en español (sube casi todo como Shorts)
+UCwrjwx7zpAHjqpTcfy0KcAQ            # Jabo (solo títulos con "forever")
+UCLKDtwQj4YDatBOQPkOlDlA            # Muchamiel (solo títulos con "forever")

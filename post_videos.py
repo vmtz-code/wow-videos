@@ -27,13 +27,16 @@ def fetch(url):
 def main():
     if not WEBHOOK:
         sys.exit("Falta DISCORD_WEBHOOK_URL")
-    channels = read_lines("channels.txt")
+    # Formato por línea: ID [sin-filtro] [sin-shorts]
+    #   sin-filtro: publica todo el canal (ignora keywords.txt)
+    #   sin-shorts: descarta los Shorts de ese canal
+    channels = [l.split() for l in read_lines("channels.txt")]
     keywords = [k.lower() for k in read_lines("keywords.txt")]
     posted = set(json.load(open("posted.json"))) if os.path.exists("posted.json") else set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
 
     new = []
-    for ch in channels:
+    for ch, *flags in channels:
         try:
             root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={ch}"))
         except Exception as e:
@@ -45,7 +48,10 @@ def main():
             pub = datetime.fromisoformat(e.findtext("a:published", namespaces=NS).replace("Z", "+00:00"))
             if vid in posted or pub < cutoff:
                 continue
-            if keywords and not any(k in title.lower() for k in keywords):
+            link = (e.find("a:link", NS).get("href") or "")
+            if "sin-shorts" in flags and "/shorts/" in link:
+                continue
+            if keywords and "sin-filtro" not in flags and not any(k in title.lower() for k in keywords):
                 continue
             new.append((pub, vid, title))
 
