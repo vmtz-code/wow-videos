@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL", "").strip().strip("\"'").strip()
 MAX_AGE_DAYS = int(os.environ.get("MAX_AGE_DAYS", "3"))   # ignora videos más viejos
 MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))         # tope por ejecución
+LIVE_RE = re.compile(r"\blive\b|\ben vivo\b|\bdirecto\b|\bstream(ing)?\b|🔴", re.I)  # directos
 NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
 
 def read_lines(path):
@@ -51,6 +52,8 @@ def main():
             if vid in posted or pub < cutoff:
                 continue
             link = (e.find("a:link", NS).get("href") or "")
+            if LIVE_RE.search(title):
+                continue  # descarta directos
             if "sin-shorts" in flags and "/shorts/" in link:
                 continue
             if keywords and "sin-filtro" not in flags and not any(k in title.lower() for k in keywords):
