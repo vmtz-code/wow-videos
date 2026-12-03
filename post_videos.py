@@ -4,7 +4,7 @@ Usa los feeds RSS de YouTube: sin API key y sin cuota. Solo librería estándar.
 import json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+WEBHOOK = os.environ.get("DISCORD_WEBHOOK_URL", "").strip().strip("\"'").strip()
 MAX_AGE_DAYS = int(os.environ.get("MAX_AGE_DAYS", "3"))   # ignora videos más viejos
 MAX_POSTS = int(os.environ.get("MAX_POSTS", "5"))         # tope por ejecución
 NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
@@ -27,6 +27,8 @@ def fetch(url):
 def main():
     if not WEBHOOK:
         sys.exit("Falta DISCORD_WEBHOOK_URL")
+    if not WEBHOOK.startswith("https://discord.com/api/webhooks/") and not WEBHOOK.startswith("https://discordapp.com/api/webhooks/"):
+        sys.exit("DISCORD_WEBHOOK_URL no parece una URL de webhook de Discord (debe empezar con https://discord.com/api/webhooks/). Vuelve a copiarla y guardarla en el secret.")
     # Formato por línea: ID [sin-filtro] [sin-shorts]
     #   sin-filtro: publica todo el canal (ignora keywords.txt)
     #   sin-shorts: descarta los Shorts de ese canal
